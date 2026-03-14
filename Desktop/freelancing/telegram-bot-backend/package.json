@@ -1,0 +1,36 @@
+{
+    "name": "telegram-bot-backend",
+    "version": "1.0.0",
+    "description": "Telegram bot + admin backend for Instagram SMM ordering system",
+    "main": "dist/index.js",
+    "type": "module",
+    "scripts": {
+        "dev": "tsx watch src/index.ts",
+        "build": "tsc",
+        "start": "node dist/index.js",
+        "prisma:generate": "prisma generate"
+    },
+    "dependencies": {
+        "@prisma/adapter-pg": "^7.4.2",
+        "@prisma/client": "^7.4.2",
+        "axios": "^1.7.9",
+        "cors": "^2.8.5",
+        "dotenv": "^16.4.7",
+        "express": "^4.21.2",
+        "helmet": "^8.0.0",
+        "morgan": "^1.10.0",
+        "pg": "^8.19.0",
+        "telegraf": "^4.16.3",
+        "zod": "^3.24.1"
+    },
+    "devDependencies": {
+        "@types/cors": "^2.8.17",
+        "@types/express": "^5.0.0",
+        "@types/morgan": "^1.9.9",
+        "@types/node": "^22.13.5",
+        "@types/pg": "^8.18.0",
+        "prisma": "^7.4.2",
+        "tsx": "^4.19.2",
+        "typescript": "^5.7.3"
+    }
+}
