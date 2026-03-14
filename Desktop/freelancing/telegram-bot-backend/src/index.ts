@@ -10,8 +10,6 @@ import { createFailedOrderBot } from './bot/failedOrderBot';
 import { logger } from './utils/logger';
 import { errorHandler } from './middleware/errorHandler';
 import orderRoutes from './routes/order.routes';
-import bannerRoutes from './routes/banner.routes';
-import offerRoutes from './routes/offer.routes';
 import ssmRoutes from './routes/ssm.routes';
 import spendRoutes from './routes/spend.routes';
 import authRoutes from './routes/auth.routes';
@@ -71,8 +69,6 @@ async function main() {
 
     // ── Admin API Routes ──
     app.use('/api/orders', orderRoutes);
-    app.use('/api/banners', bannerRoutes);
-    app.use('/api/offers', offerRoutes);
     app.use('/api/ssm', ssmRoutes);
     app.use('/api/spends', spendRoutes);
     app.use('/api/auth', authRoutes);
@@ -93,14 +89,6 @@ async function main() {
         logger.info(`   POST /api/orders          ← Create order`);
         logger.info(`   GET  /api/orders           ← List orders`);
         logger.info(`   GET  /api/orders/:id       ← Get order`);
-        logger.info(`   GET  /api/banners          ← List banners`);
-        logger.info(`   POST /api/banners          ← Create banner`);
-        logger.info(`   PATCH /api/banners/:id     ← Update banner`);
-        logger.info(`   DELETE /api/banners/:id    ← Delete banner`);
-        logger.info(`   GET  /api/offers           ← Get active offer`);
-        logger.info(`   GET  /api/offers/all       ← All offers`);
-        logger.info(`   POST /api/offers           ← Create offer`);
-        logger.info(`   DELETE /api/offers/:id     ← Delete offer`);
         logger.info(`   GET  /api/ssm/services     ← SMM services`);
         logger.info(`   GET  /api/ssm/balance      ← SMM balance`);
         logger.info(`   GET  /api/ssm/orders/:id/status ← SMM order status`);
